@@ -55,7 +55,7 @@ module "pages" {
 | ---- | ----------- |
 | aliases | Alias domains attached to the Pages project. |
 | domain | Canonical domain attached to the Pages project. |
-| project | The full cloudflare_pages_project resource. Use .subdomain for the pages.dev subdomain. |
+| project | Curated subset of the cloudflare_pages_project resource. Excludes deprecated `deployment_configs.{preview,production}.usage_model` to keep callers warning-free; surface additional fields here when needed. |
 | project_name | Cloudflare Pages project name. |
 | subdomain | Cloudflare Pages auto-generated subdomain (e.g. my-project.pages.dev). |
 <!-- END_TF_DOCS -->
