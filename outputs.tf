@@ -1,6 +1,12 @@
 output "project" {
-  description = "The full cloudflare_pages_project resource. Use .subdomain for the pages.dev subdomain."
-  value       = cloudflare_pages_project.main
+  description = "Curated subset of the cloudflare_pages_project resource. Excludes deprecated `deployment_configs.{preview,production}.usage_model` to keep callers warning-free; surface additional fields here when needed."
+  value = {
+    id         = cloudflare_pages_project.main.id
+    name       = cloudflare_pages_project.main.name
+    subdomain  = cloudflare_pages_project.main.subdomain
+    created_on = cloudflare_pages_project.main.created_on
+    domains    = cloudflare_pages_project.main.domains
+  }
 }
 
 output "project_name" {
