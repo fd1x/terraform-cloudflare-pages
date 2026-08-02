@@ -5,7 +5,7 @@ variable "account_id" {
 
 variable "aliases" {
   default     = []
-  description = "Additional hostnames (e.g. www.example.com) to attach as Pages domains with proxied CNAMEs."
+  description = "Additional hostnames (e.g. `www.example.com`) to attach as Pages domains with proxied CNAMEs."
   type        = list(string)
 }
 
