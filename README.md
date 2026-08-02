@@ -4,6 +4,20 @@ Terraform module for a Cloudflare Pages project with its canonical domain, optio
 
 Hugo (or other static) builds are expected to run in GitHub Actions and publish via the `cloudflare/pages-action` deployment hook — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
 
+## Overview
+
+```mermaid
+graph LR
+    A["Module inputs"]:::src --> B["terraform-<br/>cloudflare-pages"]:::ws
+    B --> C["Pages project"]:::res
+    B --> D["Canonical domain<br/>+ aliases"]:::res
+    B --> E["DNS records"]:::res
+
+    classDef src fill:#1E3050,stroke:#8A9BB4,stroke-width:1px,color:#E8EEF7
+    classDef ws fill:#1D6EF5,stroke:#7BA9FF,stroke-width:1px,color:#E8EEF7
+    classDef res fill:#0F1A2E,stroke:#1F3352,stroke-width:1px,color:#C5D1E2
+```
+
 ## Usage
 
 ### Single subdomain
