@@ -44,7 +44,7 @@ module "pages" {
 | domain | Canonical hostname for the Pages project (e.g. example.com). | `string` | yes |
 | name | Cloudflare Pages project name. | `string` | yes |
 | zone_id | Cloudflare zone ID for the DNS CNAMEs. | `string` | yes |
-| aliases | Additional hostnames (e.g. www.example.com) to attach as Pages domains with proxied CNAMEs. | `list(string)` | no |
+| aliases | Additional hostnames (e.g. `www.example.com`) to attach as Pages domains with proxied CNAMEs. | `list(string)` | no |
 | production_branch | Production branch for the Pages project. | `string` | no |
 | proxied | Whether the DNS CNAMEs are proxied through Cloudflare. | `bool` | no |
 | ttl | TTL for DNS CNAMEs. 1 means automatic when proxied. | `number` | no |
