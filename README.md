@@ -34,7 +34,7 @@ module "pages" {
 }
 ```
 
-### Apex + www
+### Apex and `www`
 
 ```hcl
 module "pages" {
