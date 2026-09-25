@@ -1,6 +1,6 @@
 # terraform-cloudflare-pages
 
-Terraform module for a Cloudflare Pages project with its canonical domain, optional alias domains (e.g. `www`), and proxied DNS CNAMEs.
+Terraform module for a Cloudflare Pages project with its canonical domain, optional alias domains (for example, `www`), and proxied DNS CNAMEs.
 
 Hugo (or other static) builds are expected to run in GitHub Actions and publish via the `cloudflare/pages-action` deployment hook — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
 
