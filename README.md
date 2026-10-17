@@ -24,7 +24,7 @@ graph LR
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/gridwatch/pages/cloudflare"
+  source  = "app.terraform.io/fd1x/pages/cloudflare"
   version = "1.0.0"
 
   account_id = var.cloudflare_account_id
@@ -38,7 +38,7 @@ module "pages" {
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/gridwatch/pages/cloudflare"
+  source  = "app.terraform.io/fd1x/pages/cloudflare"
   version = "1.0.0"
 
   account_id = var.cloudflare_account_id
