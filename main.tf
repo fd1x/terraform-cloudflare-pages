@@ -5,21 +5,21 @@ locals {
 # Hugo (or other static) builds run in GitHub Actions and publish to Cloudflare
 # Pages via the `cloudflare/pages-action` deployment hook — Cloudflare's own
 # build pipeline is not used. `build_config` is intentionally omitted.
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.25.0/docs/resources/pages_project
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/pages_project
 resource "cloudflare_pages_project" "main" {
   account_id        = var.account_id
   name              = var.name
   production_branch = var.production_branch
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.25.0/docs/resources/pages_domain
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/pages_domain
 resource "cloudflare_pages_domain" "canonical" {
   account_id   = var.account_id
   name         = var.domain
   project_name = cloudflare_pages_project.main.name
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.25.0/docs/resources/dns_record
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/dns_record
 resource "cloudflare_dns_record" "canonical" {
   content = cloudflare_pages_project.main.subdomain
   name    = var.domain
@@ -29,7 +29,7 @@ resource "cloudflare_dns_record" "canonical" {
   zone_id = var.zone_id
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.25.0/docs/resources/pages_domain
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/pages_domain
 resource "cloudflare_pages_domain" "aliases" {
   for_each = local.aliases
 
@@ -38,7 +38,7 @@ resource "cloudflare_pages_domain" "aliases" {
   project_name = cloudflare_pages_project.main.name
 }
 
-# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.25.0/docs/resources/dns_record
+# see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/dns_record
 resource "cloudflare_dns_record" "aliases" {
   for_each = local.aliases
 
