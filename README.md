@@ -30,7 +30,7 @@
 
 - Task `v3.55.0` or [newer](https://taskfile.dev/docs/installation).
 - Terraform `v1.16.0` or [newer](https://developer.hashicorp.com/terraform/install).
-- TFLint `v0.66.0` or [newer](https://github.com/terraform-linters/tflint), for `task lint`.
+- `tflint` `v0.66.0` or [newer](https://github.com/terraform-linters/tflint), for `task lint`.
 - Go `v1.27.0` or [newer](https://go.dev/dl/), for `task lint`.
 - markdownlint-cli `v0.50.1` or [newer](https://github.com/igorshubovych/markdownlint-cli), for `task lint`.
 - yamllint `v1.38.0` or [newer](https://github.com/adrienverge/yamllint), for `task lint`.
@@ -124,3 +124,5 @@ You may obtain a copy of the License at [apache.org/licenses/LICENSE-2.0](http:/
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an _"AS IS"_ basis, without WARRANTIES or conditions of any kind, either express or implied.
 
 See the License for the specific language governing permissions and limitations under the License.
+
+<!-- fd1x README format v1.6 -->
