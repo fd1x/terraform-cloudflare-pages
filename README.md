@@ -72,7 +72,7 @@ module "pages" {
 ### Inputs
 
 | Name | Description | Type | Required |
-|------|-------------|------|:--------:|
+| ---- | ----------- | ---- | :------: |
 | account_id | Cloudflare account ID | `string` | yes |
 | domain | Canonical hostname for the Pages project (e.g. example.com). | `string` | yes |
 | name | Cloudflare Pages project name. | `string` | yes |
@@ -80,12 +80,12 @@ module "pages" {
 | aliases | Additional hostnames (e.g. `www.example.com`) to attach as Pages domains with proxied CNAMEs. | `list(string)` | no |
 | production_branch | Production branch for the Pages project. | `string` | no |
 | proxied | Whether the DNS CNAMEs are proxied through Cloudflare. | `bool` | no |
-| ttl | TTL for DNS CNAMEs. 1 means automatic when proxied. | `number` | no |
+| ttl | TTL for DNS CNAMEs in seconds: 1 (automatic), or 30 to 86400 when proxied is false. Proxied records always use 1. | `number` | no |
 
 ### Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | aliases | Alias domains attached to the Pages project. |
 | domain | Canonical domain attached to the Pages project. |
 | project | Curated subset of the cloudflare_pages_project resource. Excludes deprecated `deployment_configs.{preview,production}.usage_model` to keep callers warning-free; surface additional fields here when needed. |

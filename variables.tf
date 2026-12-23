@@ -12,6 +12,11 @@ variable "aliases" {
 variable "domain" {
   description = "Canonical hostname for the Pages project (e.g. example.com)."
   type        = string
+
+  validation {
+    condition     = length(var.domain) <= 253 && can(regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$", var.domain))
+    error_message = "domain must be a lowercase hostname such as example.com, without scheme, path, port or trailing dot."
+  }
 }
 
 variable "name" {
@@ -33,8 +38,18 @@ variable "proxied" {
 
 variable "ttl" {
   default     = 1
-  description = "TTL for DNS CNAMEs. 1 means automatic when proxied."
+  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 30 to 86400 when proxied is false. Proxied records always use 1."
   type        = number
+
+  validation {
+    condition     = floor(var.ttl) == var.ttl && (var.ttl == 1 || (var.ttl >= 30 && var.ttl <= 86400))
+    error_message = "ttl must be 1 (automatic) or a whole number of seconds from 30 to 86400."
+  }
+
+  validation {
+    condition     = !var.proxied || var.ttl == 1
+    error_message = "ttl must be 1 when proxied is true; Cloudflare sets proxied records to automatic."
+  }
 }
 
 variable "zone_id" {
