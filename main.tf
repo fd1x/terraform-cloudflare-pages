@@ -2,9 +2,9 @@ locals {
   aliases = toset(var.aliases)
 }
 
-# Hugo (or other static) builds run in GitHub Actions and publish to Cloudflare
-# Pages via the `cloudflare/pages-action` deployment hook — Cloudflare's own
-# build pipeline is not used. `build_config` is intentionally omitted.
+# Builds run outside Cloudflare (GitHub Actions) and upload with `wrangler pages
+# deploy` through `cloudflare/wrangler-action`; Cloudflare's own build pipeline
+# is not used, so `build_config` is intentionally omitted.
 # see https://registry.terraform.io/providers/cloudflare/cloudflare/5.28.1/docs/resources/pages_project
 resource "cloudflare_pages_project" "main" {
   account_id        = var.account_id

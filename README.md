@@ -24,7 +24,7 @@
 
 - Terraform `v1.16.0` or [newer](https://developer.hashicorp.com/terraform/install), below `v2.0.0`.
 - Cloudflare provider `v5.28.1` or [newer](https://registry.terraform.io/providers/cloudflare/cloudflare/latest), below `v6.0.0`.
-- A build outside Cloudflare, such as GitHub Actions, that publishes through the `cloudflare/pages-action` deployment hook; see [Notes](#notes).
+- A build outside Cloudflare, such as GitHub Actions, that uploads with `wrangler pages deploy`, for example through [`cloudflare/wrangler-action`](https://github.com/cloudflare/wrangler-action); see [Notes](#notes).
 
 ### Development requirements
 
@@ -95,7 +95,7 @@ module "pages" {
 
 ## Notes
 
-Hugo (or other static) builds are expected to run in GitHub Actions and publish via the `cloudflare/pages-action` deployment hook — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
+Hugo (or other static) builds are expected to run in GitHub Actions and upload with `wrangler pages deploy`, for example through `cloudflare/wrangler-action` (the older `cloudflare/pages-action` is deprecated) — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
 
 ### Overview
 
