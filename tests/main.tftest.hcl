@@ -91,7 +91,7 @@ run "rejects_ttl_out_of_range" {
 
   variables {
     proxied = false
-    ttl     = 10
+    ttl     = 30
   }
 
   expect_failures = [
@@ -117,7 +117,7 @@ run "accepts_subdomain_and_lowest_ttl" {
   variables {
     domain  = "docs.example.com"
     proxied = false
-    ttl     = 30
+    ttl     = 60
   }
 }
 

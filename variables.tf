@@ -43,12 +43,12 @@ variable "proxied" {
 
 variable "ttl" {
   default     = 1
-  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 30 to 86400 when proxied is false (Cloudflare's floor is 60 below the Enterprise plan). Proxied records always use 1."
+  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1."
   type        = number
 
   validation {
-    condition     = floor(var.ttl) == var.ttl && (var.ttl == 1 || (var.ttl >= 30 && var.ttl <= 86400))
-    error_message = "ttl must be 1 (automatic) or a whole number of seconds from 30 to 86400; zones below the Enterprise plan need at least 60."
+    condition     = floor(var.ttl) == var.ttl && (var.ttl == 1 || (var.ttl >= 60 && var.ttl <= 86400))
+    error_message = "ttl must be 1 (automatic) or a whole number of seconds from 60 to 86400."
   }
 
   validation {
