@@ -43,7 +43,7 @@ variable "proxied" {
 
 variable "ttl" {
   default     = 1
-  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1."
+  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1. The floor is 60, which every Cloudflare plan accepts, so a ttl that passes plan cannot fail at apply; the 30-second minimum of Enterprise zones is deliberately not offered."
   type        = number
 
   validation {

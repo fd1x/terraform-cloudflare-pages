@@ -82,7 +82,7 @@ A runnable configuration is in [`examples/basic`](examples/basic).
 | aliases | Additional hostnames (e.g. `www.example.com`) to attach as Pages domains, with CNAMEs that follow `proxied`. | `list(string)` | no |
 | production_branch | Production branch for the Pages project. | `string` | no |
 | proxied | Whether the DNS CNAMEs are proxied through Cloudflare. | `bool` | no |
-| ttl | TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1. | `number` | no |
+| ttl | TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1. The floor is 60, which every Cloudflare plan accepts, so a ttl that passes plan cannot fail at apply; the 30-second minimum of Enterprise zones is deliberately not offered. | `number` | no |
 
 ### Outputs
 
