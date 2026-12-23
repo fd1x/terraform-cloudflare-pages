@@ -24,7 +24,7 @@
 
 - Terraform `v1.16.0` or [newer](https://developer.hashicorp.com/terraform/install), below `v2.0.0`.
 - Cloudflare provider `v5.28.1` or [newer](https://registry.terraform.io/providers/cloudflare/cloudflare/latest), below `v6.0.0`.
-- A build outside Cloudflare, such as GitHub Actions, that publishes through the `cloudflare/pages-action` deployment hook; see [Notes](#notes).
+- A build outside Cloudflare, such as GitHub Actions, that uploads with `wrangler pages deploy`, for example through [`cloudflare/wrangler-action`](https://github.com/cloudflare/wrangler-action); see [Notes](#notes).
 
 ### Development requirements
 
@@ -43,8 +43,8 @@
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/fd1x/pages/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/pages/cloudflare"
+  version = "2.1.0"
 
   account_id = var.cloudflare_account_id
   name       = "my-project"
@@ -57,8 +57,8 @@ module "pages" {
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/fd1x/pages/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/pages/cloudflare"
+  version = "2.1.0"
 
   account_id = var.cloudflare_account_id
   name       = "marketing-site"
@@ -67,6 +67,8 @@ module "pages" {
   zone_id    = var.cloudflare_zone_id
 }
 ```
+
+A runnable configuration is in [`examples/basic`](examples/basic).
 
 <!-- BEGIN_TF_DOCS -->
 ### Inputs
@@ -77,10 +79,10 @@ module "pages" {
 | domain | Canonical hostname for the Pages project (e.g. example.com). | `string` | yes |
 | name | Cloudflare Pages project name. | `string` | yes |
 | zone_id | Cloudflare zone ID for the DNS CNAMEs. | `string` | yes |
-| aliases | Additional hostnames (e.g. `www.example.com`) to attach as Pages domains with proxied CNAMEs. | `list(string)` | no |
+| aliases | Additional hostnames (e.g. `www.example.com`) to attach as Pages domains, with CNAMEs that follow `proxied`. | `list(string)` | no |
 | production_branch | Production branch for the Pages project. | `string` | no |
 | proxied | Whether the DNS CNAMEs are proxied through Cloudflare. | `bool` | no |
-| ttl | TTL for DNS CNAMEs. 1 means automatic when proxied. | `number` | no |
+| ttl | TTL for DNS CNAMEs in seconds: 1 (automatic), or 60 to 86400 when proxied is false. Proxied records always use 1. The floor is 60, which every Cloudflare plan accepts, so a ttl that passes plan cannot fail at apply; the 30-second minimum of Enterprise zones is deliberately not offered. | `number` | no |
 
 ### Outputs
 
@@ -95,7 +97,7 @@ module "pages" {
 
 ## Notes
 
-Hugo (or other static) builds are expected to run in GitHub Actions and publish via the `cloudflare/pages-action` deployment hook — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
+Hugo (or other static) builds are expected to run in GitHub Actions and upload with `wrangler pages deploy`, for example through `cloudflare/wrangler-action` (the older `cloudflare/pages-action` is deprecated) — Cloudflare's own build pipeline is not used. `build_config` is intentionally omitted.
 
 ### Overview
 
