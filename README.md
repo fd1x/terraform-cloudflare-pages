@@ -43,8 +43,8 @@
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/fd1x/pages/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/pages/cloudflare"
+  version = "2.1.0"
 
   account_id = var.cloudflare_account_id
   name       = "my-project"
@@ -57,8 +57,8 @@ module "pages" {
 
 ```hcl
 module "pages" {
-  source  = "app.terraform.io/fd1x/pages/cloudflare"
-  version = "1.0.0"
+  source  = "fd1x/pages/cloudflare"
+  version = "2.1.0"
 
   account_id = var.cloudflare_account_id
   name       = "marketing-site"
@@ -67,6 +67,8 @@ module "pages" {
   zone_id    = var.cloudflare_zone_id
 }
 ```
+
+A runnable configuration is in [`examples/basic`](examples/basic).
 
 <!-- BEGIN_TF_DOCS -->
 ### Inputs
