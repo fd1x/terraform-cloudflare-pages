@@ -5,8 +5,13 @@ variable "account_id" {
 
 variable "aliases" {
   default     = []
-  description = "Additional hostnames (e.g. `www.example.com`) to attach as Pages domains with proxied CNAMEs."
+  description = "Additional hostnames (e.g. `www.example.com`) to attach as Pages domains, with CNAMEs that follow `proxied`."
   type        = list(string)
+
+  validation {
+    condition     = alltrue([for alias in var.aliases : length(alias) <= 253 && can(regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$", alias))])
+    error_message = "Every alias must be a lowercase hostname such as www.example.com, without scheme, path, port or trailing dot."
+  }
 }
 
 variable "domain" {
@@ -14,7 +19,7 @@ variable "domain" {
   type        = string
 
   validation {
-    condition     = length(var.domain) <= 253 && can(regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$", var.domain))
+    condition     = length(var.domain) <= 253 && can(regex("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$", var.domain))
     error_message = "domain must be a lowercase hostname such as example.com, without scheme, path, port or trailing dot."
   }
 }
@@ -38,12 +43,12 @@ variable "proxied" {
 
 variable "ttl" {
   default     = 1
-  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 30 to 86400 when proxied is false. Proxied records always use 1."
+  description = "TTL for DNS CNAMEs in seconds: 1 (automatic), or 30 to 86400 when proxied is false (Cloudflare's floor is 60 below the Enterprise plan). Proxied records always use 1."
   type        = number
 
   validation {
     condition     = floor(var.ttl) == var.ttl && (var.ttl == 1 || (var.ttl >= 30 && var.ttl <= 86400))
-    error_message = "ttl must be 1 (automatic) or a whole number of seconds from 30 to 86400."
+    error_message = "ttl must be 1 (automatic) or a whole number of seconds from 30 to 86400; zones below the Enterprise plan need at least 60."
   }
 
   validation {

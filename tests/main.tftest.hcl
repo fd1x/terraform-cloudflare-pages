@@ -111,6 +111,90 @@ run "rejects_ttl_when_proxied" {
   ]
 }
 
+run "accepts_subdomain_and_lowest_ttl" {
+  command = plan
+
+  variables {
+    domain  = "docs.example.com"
+    proxied = false
+    ttl     = 30
+  }
+}
+
+run "rejects_domain_with_trailing_dot" {
+  command = plan
+
+  variables {
+    domain = "example.com."
+  }
+
+  expect_failures = [
+    var.domain,
+  ]
+}
+
+run "rejects_domain_with_port" {
+  command = plan
+
+  variables {
+    domain = "example.com:8443"
+  }
+
+  expect_failures = [
+    var.domain,
+  ]
+}
+
+run "rejects_ip_address_domain" {
+  command = plan
+
+  variables {
+    domain = "192.168.1.1"
+  }
+
+  expect_failures = [
+    var.domain,
+  ]
+}
+
+run "rejects_alias_with_scheme" {
+  command = plan
+
+  variables {
+    aliases = ["https://www.example.com"]
+  }
+
+  expect_failures = [
+    var.aliases,
+  ]
+}
+
+run "rejects_ttl_above_range" {
+  command = plan
+
+  variables {
+    proxied = false
+    ttl     = 86401
+  }
+
+  expect_failures = [
+    var.ttl,
+  ]
+}
+
+run "rejects_fractional_ttl" {
+  command = plan
+
+  variables {
+    proxied = false
+    ttl     = 1.5
+  }
+
+  expect_failures = [
+    var.ttl,
+  ]
+}
+
 run "example_basic_plans" {
   command = plan
 
